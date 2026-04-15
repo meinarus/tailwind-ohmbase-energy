@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0b1120;
+  color: #e2e8f0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+.glow-neon {
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.25), 0 0 60px rgba(250, 204, 21, 0.1);
+}
+.glow-neon-strong {
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.4), 0 0 80px rgba(250, 204, 21, 0.15);
+}
+.glow-eco {
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.25), 0 0 60px rgba(74, 222, 128, 0.1);
+}
+.text-glow-neon {
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.5), 0 0 40px rgba(250, 204, 21, 0.2);
+}
+.text-glow-eco {
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.5), 0 0 40px rgba(74, 222, 128, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
