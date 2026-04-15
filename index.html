@@ -244,6 +244,119 @@
       </div>
     </section>
 
+    <section id="why" class="py-20 md:py-28 bg-base-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+          <span
+            class="text-sm font-semibold text-neon uppercase tracking-widest"
+            >Why Choose Us</span
+          >
+          <h2
+            class="text-3xl md:text-5xl font-heading font-bold text-base-50 mt-3"
+          >
+            What Makes OhmBase
+            <span class="text-neon text-glow-neon">Stand Out</span>
+          </h2>
+          <p class="text-base-400 mt-4 max-w-2xl mx-auto">
+            We don't just install solar panels, we engineer a complete smart
+            energy ecosystem for your home.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="glass-card rounded-2xl p-8 hover:bg-white/[0.06] transition-all duration-300 group reveal hover:-translate-y-1"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:glow-neon transition-shadow duration-300"
+            >
+              <svg
+                class="w-7 h-7 text-neon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-base-50 mb-3">
+              ₱0 Down, Flexible Plans
+            </h3>
+            <p class="text-base-400 leading-relaxed">
+              Start your solar journey with zero upfront cost. Our flexible
+              monthly installment plans are designed for middle-class Filipino
+              households who want savings without the heavy investment.
+            </p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-8 hover:bg-white/[0.06] transition-all duration-300 group reveal hover:-translate-y-1"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-eco/10 flex items-center justify-center mb-6 group-hover:glow-eco transition-shadow duration-300"
+            >
+              <svg
+                class="w-7 h-7 text-eco"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-base-50 mb-3">
+              SmartOhm AI System
+            </h3>
+            <p class="text-base-400 leading-relaxed">
+              Our proprietary AI actively monitors grid status, weather
+              patterns, and your usage habits. It pre-charges batteries before
+              brownouts and optimizes your consumption 24/7.
+            </p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-8 hover:bg-white/[0.06] transition-all duration-300 group reveal hover:-translate-y-1"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:glow-neon transition-shadow duration-300"
+            >
+              <svg
+                class="w-7 h-7 text-neon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-base-50 mb-3">
+              99.9% Uptime Guarantee
+            </h3>
+            <p class="text-base-400 leading-relaxed">
+              When the grid goes down, your lights stay on. Our high-capacity
+              lithium batteries kick in within milliseconds, seamless enough
+              that you won't even notice a flicker.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <script>
       const mobileMenuBtn = document.getElementById("mobile-menu-btn");
       const mobileNav = document.getElementById("mobile-nav");
@@ -256,6 +369,20 @@
           mobileNav.classList.remove("open"),
         );
       });
+
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
 
       const navbar = document.getElementById("navbar");
       window.addEventListener("scroll", () => {
