@@ -768,6 +768,188 @@
       </div>
     </section>
 
+    <section id="game" class="py-20 md:py-28 bg-base-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span
+            class="text-sm font-semibold text-neon uppercase tracking-widest"
+            >Mini Game</span
+          >
+          <h2
+            class="text-3xl md:text-5xl font-heading font-bold text-base-50 mt-3"
+          >
+            SmartOhm <span class="text-neon text-glow-neon">Tycoon</span>
+          </h2>
+          <p class="text-base-400 mt-4 max-w-xl mx-auto">
+            Click the sun to generate watts and build your solar empire!
+            Purchase upgrades to automate your energy production.
+          </p>
+        </div>
+
+        <div
+          id="game-container"
+          class="glass-card rounded-2xl overflow-hidden reveal"
+        >
+          <div
+            class="bg-base-900/60 border-b border-white/5 px-6 py-4 flex items-center justify-between"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+              <span class="ml-3 text-sm text-base-400 font-mono"
+                >SmartOhm Dashboard</span
+              >
+            </div>
+            <button
+              id="game-reset-btn"
+              class="text-xs text-base-400 hover:text-red-400 transition-colors font-mono px-2 py-1 rounded hover:bg-white/5"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-5 min-h-[480px]">
+            <div
+              class="md:col-span-3 p-6 md:p-8 flex flex-col items-center justify-center relative"
+              id="game-main-panel"
+            >
+              <div
+                id="float-container"
+                class="absolute inset-0 pointer-events-none overflow-hidden"
+              ></div>
+
+              <div class="text-center mb-8 w-full">
+                <p class="text-sm text-base-400 uppercase tracking-wider mb-1">
+                  Total Energy
+                </p>
+                <p
+                  class="text-4xl md:text-5xl font-heading font-bold text-neon text-glow-neon"
+                  id="total-watts-display"
+                >
+                  0 W
+                </p>
+                <p class="text-sm text-base-400 mt-2">
+                  <span class="text-eco" id="wps-display">0</span> W/s passive
+                  generation
+                </p>
+              </div>
+
+              <button
+                id="sun-btn"
+                class="sun-pulse w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 flex items-center justify-center text-6xl md:text-7xl cursor-pointer select-none border-4 border-yellow-300/30 transition-all duration-100 hover:from-yellow-200 hover:to-amber-400 active:scale-90 focus:outline-none"
+                aria-label="Click to generate watts"
+              >
+                ☀️
+              </button>
+              <p class="text-sm text-base-400 mt-4">
+                Click to generate
+                <span class="text-neon font-semibold" id="click-power-display"
+                  >+1 W</span
+                >
+              </p>
+
+              <div class="w-full max-w-xs mt-8">
+                <div class="flex justify-between text-xs text-base-400 mb-1">
+                  <span>Next milestone</span>
+                  <span id="milestone-label">100 W</span>
+                </div>
+                <div
+                  class="w-full h-2 bg-base-900 rounded-full overflow-hidden"
+                >
+                  <div
+                    id="progress-bar"
+                    class="progress-fill h-full bg-gradient-to-r from-neon to-eco rounded-full"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="mt-8 text-center">
+                <div id="house-viz" class="text-4xl md:text-5xl relative">
+                  <span id="house-roof" class="house-part opacity-30">🏠</span>
+                </div>
+                <div
+                  id="house-features"
+                  class="flex gap-2 justify-center mt-2 text-lg"
+                >
+                  <span
+                    id="feat-light"
+                    class="house-part opacity-20"
+                    title="Lights"
+                    >💡</span
+                  >
+                  <span
+                    id="feat-panel"
+                    class="house-part opacity-20"
+                    title="Solar Panels"
+                    >☀️</span
+                  >
+                  <span
+                    id="feat-battery"
+                    class="house-part opacity-20"
+                    title="Battery"
+                    >🔋</span
+                  >
+                  <span
+                    id="feat-ai"
+                    class="house-part opacity-20"
+                    title="SmartOhm AI"
+                    >🤖</span
+                  >
+                  <span
+                    id="feat-city"
+                    class="house-part opacity-20"
+                    title="Green City"
+                    >🏙️</span
+                  >
+                </div>
+                <p class="text-xs text-base-400 mt-2" id="milestone-msg">
+                  Generate watts to light up your home!
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="md:col-span-2 bg-base-900/40 border-t md:border-t-0 md:border-l border-white/5 p-6 md:p-8"
+            >
+              <h3 class="text-lg font-heading font-bold text-base-50 mb-1">
+                ⚡ Upgrade Shop
+              </h3>
+              <p class="text-xs text-base-400 mb-4">
+                Spend watts to boost generation
+              </p>
+
+              <div
+                class="space-y-2 max-h-[320px] overflow-y-auto pr-1"
+                id="upgrade-shop"
+              ></div>
+
+              <div class="mt-8 pt-6 border-t border-white/5">
+                <h4 class="text-sm font-semibold text-base-400 mb-3">
+                  📊 Stats
+                </h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-base-400">Total clicks</span
+                    ><span class="text-base-200" id="stat-clicks">0</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-base-400">Total earned</span
+                    ><span class="text-neon" id="stat-total-earned">0 W</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-base-400">Upgrades bought</span
+                    ><span class="text-eco" id="stat-upgrades">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <script>
       const mobileMenuBtn = document.getElementById("mobile-menu-btn");
       const mobileNav = document.getElementById("mobile-nav");
@@ -814,7 +996,340 @@
         }
       });
 
-    </script>
+      let totalWatts = 0;
+      let wattsPerSecond = 0;
+      let totalClicks = 0;
+      let totalEarned = 0;
+      let totalUpgradesBought = 0;
+      let clickPower = 1;
 
-</body>
+      const milestones = [
+        {
+          target: 100,
+          label: "100 W",
+          feat: "feat-light",
+          msg: "💡 Lights are on! Your home has power.",
+        },
+        {
+          target: 500,
+          label: "500 W",
+          feat: "feat-panel",
+          msg: "☀️ Solar panels installed on your roof!",
+        },
+        {
+          target: 2000,
+          label: "2 kW",
+          feat: "feat-battery",
+          msg: "🔋 Battery backup system activated!",
+        },
+        {
+          target: 10000,
+          label: "10 kW",
+          feat: "feat-ai",
+          msg: "🤖 SmartOhm AI is now managing your home!",
+        },
+        {
+          target: 50000,
+          label: "50 kW",
+          feat: "feat-city",
+          msg: "🏙️ Your whole neighborhood is going green!",
+        },
+        {
+          target: 200000,
+          label: "200 kW",
+          feat: null,
+          msg: "🌍 You are an energy tycoon! Planet saved!",
+        },
+      ];
+      let currentMilestoneIndex = 0;
+
+      const upgrades = [
+        {
+          id: "basic-panel",
+          name: "Basic Panel",
+          emoji: "📟",
+          baseCost: 15,
+          wps: 1,
+          cpc: 0,
+          owned: 0,
+          description: "+1 W/s",
+        },
+        {
+          id: "better-clicks",
+          name: "Better Clicks",
+          emoji: "👆",
+          baseCost: 25,
+          wps: 0,
+          cpc: 1,
+          owned: 0,
+          description: "+1 W/click",
+        },
+        {
+          id: "smart-inverter",
+          name: "Smart Inverter",
+          emoji: "🔌",
+          baseCost: 75,
+          wps: 5,
+          cpc: 0,
+          owned: 0,
+          description: "+5 W/s",
+        },
+        {
+          id: "power-gloves",
+          name: "Power Gloves",
+          emoji: "🧤",
+          baseCost: 150,
+          wps: 0,
+          cpc: 5,
+          owned: 0,
+          description: "+5 W/click",
+        },
+        {
+          id: "battery-pack",
+          name: "Battery Pack",
+          emoji: "🔋",
+          baseCost: 300,
+          wps: 20,
+          cpc: 0,
+          owned: 0,
+          description: "+20 W/s",
+        },
+        {
+          id: "laser-focus",
+          name: "Laser Focus",
+          emoji: "🔬",
+          baseCost: 800,
+          wps: 0,
+          cpc: 25,
+          owned: 0,
+          description: "+25 W/click",
+        },
+        {
+          id: "wind-turbine",
+          name: "Wind Turbine",
+          emoji: "🌀",
+          baseCost: 1200,
+          wps: 75,
+          cpc: 0,
+          owned: 0,
+          description: "+75 W/s",
+        },
+        {
+          id: "smartohm-ai",
+          name: "SmartOhm AI",
+          emoji: "🤖",
+          baseCost: 5000,
+          wps: 300,
+          cpc: 0,
+          owned: 0,
+          description: "+300 W/s",
+        },
+      ];
+
+      function getUpgradeCost(upgrade) {
+        return Math.floor(upgrade.baseCost * Math.pow(1.15, upgrade.owned));
+      }
+
+      function formatNum(n) {
+        if (n >= 1e6) return (n / 1e6).toFixed(1) + " MW";
+        if (n >= 1e3) return (n / 1e3).toFixed(1) + " kW";
+        return Math.floor(n) + " W";
+      }
+
+      function renderUpgrades() {
+        const shop = document.getElementById("upgrade-shop");
+        shop.innerHTML = "";
+
+        upgrades.forEach((up, i) => {
+          const cost = getUpgradeCost(up);
+          const canAfford = totalWatts >= cost;
+
+          const div = document.createElement("div");
+          div.className = `p-4 rounded-xl border transition-all duration-200 cursor-pointer select-none ${
+            canAfford
+              ? "border-neon/30 bg-neon/5 hover:bg-neon/10 hover:border-neon/50"
+              : "border-white/5 bg-white/[0.02] opacity-60 cursor-not-allowed"
+          }`;
+          div.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-sm font-semibold text-base-50">${up.emoji} ${up.name}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-base-700 text-base-400">${up.owned}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-eco">${up.description}</span>
+            <span class="text-xs font-mono ${canAfford ? "text-neon" : "text-base-400"}">${formatNum(cost)}</span>
+          </div>
+        `;
+
+          if (canAfford) {
+            div.addEventListener("click", () => buyUpgrade(i));
+          }
+
+          shop.appendChild(div);
+        });
+      }
+
+      function buyUpgrade(index) {
+        const up = upgrades[index];
+        const cost = getUpgradeCost(up);
+        if (totalWatts < cost) return;
+
+        totalWatts -= cost;
+        up.owned++;
+        if (up.cpc > 0) {
+          clickPower += up.cpc;
+        } else {
+          wattsPerSecond += up.wps;
+        }
+        totalUpgradesBought++;
+
+        updateDisplay();
+        renderUpgrades();
+      }
+
+      const sunBtn = document.getElementById("sun-btn");
+      const floatContainer = document.getElementById("float-container");
+
+      sunBtn.addEventListener("click", (e) => {
+        totalWatts += clickPower;
+        totalClicks++;
+        totalEarned += clickPower;
+
+        const floater = document.createElement("div");
+        floater.className =
+          "float-text absolute text-neon font-bold text-lg pointer-events-none";
+        floater.textContent = `+${clickPower}`;
+
+        const rect = sunBtn.getBoundingClientRect();
+        const containerRect = floatContainer.getBoundingClientRect();
+        floater.style.left =
+          rect.left -
+          containerRect.left +
+          rect.width / 2 +
+          (Math.random() * 40 - 20) +
+          "px";
+        floater.style.top = rect.top - containerRect.top - 10 + "px";
+        floatContainer.appendChild(floater);
+        setTimeout(() => floater.remove(), 800);
+
+        updateDisplay();
+        renderUpgrades();
+      });
+
+      setInterval(() => {
+        if (wattsPerSecond > 0) {
+          totalWatts += wattsPerSecond;
+          totalEarned += wattsPerSecond;
+          updateDisplay();
+          renderUpgrades();
+        }
+      }, 1000);
+
+      function updateDisplay() {
+        document.getElementById("total-watts-display").textContent =
+          formatNum(totalWatts);
+        document.getElementById("wps-display").textContent = formatNum(
+          wattsPerSecond,
+        ).replace(" W", "");
+        document.getElementById("stat-clicks").textContent =
+          totalClicks.toLocaleString();
+        document.getElementById("stat-total-earned").textContent =
+          formatNum(totalEarned);
+        document.getElementById("stat-upgrades").textContent =
+          totalUpgradesBought;
+
+        document.getElementById("click-power-display").textContent =
+          `+${clickPower} W`;
+
+        checkMilestones();
+      }
+
+      function checkMilestones() {
+        for (
+          let i = 0;
+          i <= currentMilestoneIndex && i < milestones.length;
+          i++
+        ) {
+          const m = milestones[i];
+          if (totalEarned >= m.target && m.feat) {
+            const el = document.getElementById(m.feat);
+            if (el) {
+              el.style.opacity = "1";
+              el.style.filter = "drop-shadow(0 0 8px rgba(250, 204, 21, 0.5))";
+            }
+          }
+        }
+
+        while (
+          currentMilestoneIndex < milestones.length &&
+          totalEarned >= milestones[currentMilestoneIndex].target
+        ) {
+          const m = milestones[currentMilestoneIndex];
+          document.getElementById("milestone-msg").textContent = m.msg;
+          if (m.feat) {
+            const el = document.getElementById(m.feat);
+            if (el) {
+              el.style.opacity = "1";
+              el.style.filter = "drop-shadow(0 0 8px rgba(250, 204, 21, 0.5))";
+            }
+          }
+
+          const house = document.getElementById("house-roof");
+          house.style.opacity = Math.min(0.3 + currentMilestoneIndex * 0.15, 1);
+          house.style.filter = `drop-shadow(0 0 ${8 + currentMilestoneIndex * 4}px rgba(250, 204, 21, ${0.3 + currentMilestoneIndex * 0.1}))`;
+
+          currentMilestoneIndex++;
+        }
+
+        if (currentMilestoneIndex < milestones.length) {
+          const prevTarget =
+            currentMilestoneIndex > 0
+              ? milestones[currentMilestoneIndex - 1].target
+              : 0;
+          const nextTarget = milestones[currentMilestoneIndex].target;
+          const progress =
+            ((totalEarned - prevTarget) / (nextTarget - prevTarget)) * 100;
+          document.getElementById("progress-bar").style.width =
+            Math.min(progress, 100) + "%";
+          document.getElementById("milestone-label").textContent =
+            milestones[currentMilestoneIndex].label;
+        } else {
+          document.getElementById("progress-bar").style.width = "100%";
+          document.getElementById("milestone-label").textContent = "MAX!";
+        }
+      }
+
+      document
+        .getElementById("game-reset-btn")
+        .addEventListener("click", () => {
+          if (!confirm("Reset all progress?")) return;
+          totalWatts = 0;
+          wattsPerSecond = 0;
+          totalClicks = 0;
+          totalEarned = 0;
+          totalUpgradesBought = 0;
+          clickPower = 1;
+          currentMilestoneIndex = 0;
+          upgrades.forEach((up) => (up.owned = 0));
+
+          document.getElementById("house-roof").style.opacity = "0.3";
+          document.getElementById("house-roof").style.filter = "none";
+          document
+            .querySelectorAll("#house-features .house-part")
+            .forEach((el) => {
+              el.style.opacity = "0.2";
+              el.style.filter = "none";
+            });
+          document.getElementById("milestone-msg").textContent =
+            "Generate watts to light up your home!";
+          document.getElementById("click-power-display").textContent = "+1 W";
+
+          updateDisplay();
+          renderUpgrades();
+        });
+
+      renderUpgrades();
+      updateDisplay();
+    </script>
+  </body>
 </html>
