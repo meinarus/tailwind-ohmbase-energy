@@ -830,7 +830,7 @@
                   0 W
                 </p>
                 <p class="text-sm text-base-400 mt-2">
-                  <span class="text-eco" id="wps-display">0</span> W/s passive
+                  <span class="text-eco" id="wps-display">0 W</span>/s passive
                   generation
                 </p>
               </div>
@@ -1403,9 +1403,8 @@
       function updateDisplay() {
         document.getElementById("total-watts-display").textContent =
           formatNum(totalWatts);
-        document.getElementById("wps-display").textContent = formatNum(
-          wattsPerSecond,
-        ).replace(" W", "");
+        document.getElementById("wps-display").textContent =
+          formatNum(wattsPerSecond);
         document.getElementById("stat-clicks").textContent =
           totalClicks.toLocaleString();
         document.getElementById("stat-total-earned").textContent =
