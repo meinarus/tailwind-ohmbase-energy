@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -1373,7 +1373,7 @@
         const floater = document.createElement("div");
         floater.className =
           "float-text absolute text-neon font-bold text-lg pointer-events-none";
-        floater.textContent = `+${clickPower}`;
+        floater.textContent = `+${formatNum(clickPower)}`;
 
         const rect = sunBtn.getBoundingClientRect();
         const containerRect = floatContainer.getBoundingClientRect();
@@ -1414,7 +1414,7 @@
           totalUpgradesBought;
 
         document.getElementById("click-power-display").textContent =
-          `+${clickPower} W`;
+          `+${formatNum(clickPower)}`;
 
         checkMilestones();
       }
@@ -1497,7 +1497,8 @@
             });
           document.getElementById("milestone-msg").textContent =
             "Generate watts to light up your home!";
-          document.getElementById("click-power-display").textContent = "+1 W";
+          document.getElementById("click-power-display").textContent =
+            `+${formatNum(clickPower)}`;
 
           updateDisplay();
           renderUpgrades();
